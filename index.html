@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>The Midnight Express</title>
+<meta name="claude:search" content="A real-time 3D scene of a luxurious night train crossing snowy mountains under the northern lights. A film camera drifts through the lamplit carriage on its own; click to step inside, walk, sit by a window and watch the snow go past. Interactive WebGL environment, winter ambience, first-person exploration.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b1430'/><path d='M20 5a11 11 0 1 0 7 17A10 10 0 0 1 20 5z' fill='%23e8b86a'/></svg>" />
+<style>
+html,body{margin:0;height:100%;background:#04060c;overflow:hidden;color:#e9d3a6;font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif}
+canvas{display:block;width:100vw;height:100vh;touch-action:none;outline:none}
+#veil{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:22px;background:radial-gradient(ellipse at 50% 60%,#0b1226 0,#04060c 70%);transition:opacity 3s cubic-bezier(.4,0,.2,1);pointer-events:none}
+#veil.gone{opacity:0}
+#veil h1{margin:0;font-weight:400;font-size:clamp(26px,3.6vw,50px);letter-spacing:.14em;text-align:center}
+#track{width:220px;height:1px;background:#e9d3a622}
+#bar{height:1px;background:#e9b96a;transform:scaleX(0);transform-origin:0 50%;transition:transform .5s}
+#note{font-style:italic;font-size:15px;color:#9fb0cf;max-width:46ch;text-align:center;line-height:1.5}
+#hint{position:fixed;left:0;right:0;bottom:4.2vh;text-align:center;font-style:italic;font-size:15px;letter-spacing:.04em;color:#f1e2c2;text-shadow:0 0 12px #000,0 1px 3px #000;opacity:0;transition:opacity 1.6s;pointer-events:none;padding:0 20px}
+#menu{position:fixed;inset:0;display:grid;place-content:center;background:#04060cc4;cursor:pointer;user-select:none}
+#menu[hidden]{display:none}
+#menu dl{margin:0;padding:20px;display:grid;grid-template-columns:auto auto;gap:clamp(6px,1.5vh,13px) 34px;font-size:clamp(14px,2.1vh,18px);line-height:1.3}
+#menu dt{text-align:right;color:#e9b96a;letter-spacing:.06em}
+#menu dd{margin:0;color:#f1e2c2}
+@media (prefers-reduced-motion:reduce){#veil,#bar,#hint{transition-duration:.01s}}
+</style>
+</head>
+<body><canvas id="c" tabindex="0" aria-label="A real-time view inside a night train crossing snowy mountains"></canvas>
+<div id="veil"><h1>The Midnight Express</h1><div id="track"><div id="bar"></div></div><div id="note">lighting the lamps</div></div>
+<div id="hint" role="status"></div>
+<div id="menu" role="dialog" aria-label="Paused: commands" hidden><dl>
+<dt>Mouse</dt><dd>look around</dd>
+<dt><span id="walk">W A S D</span> or arrows</dt><dd>walk</dd>
+<dt>Shift</dt><dd>walk faster</dd>
+<dt>E or Space</dt><dd>use, sit down, stand up</dd>
+<dt>Mouse wheel</dt><dd>look closer</dd>
+<dt>C</dt><dd>film, or step inside</dd>
+<dt>1</dt><dd>film of the first carriage</dd>
+<dt>2</dt><dd>film of the second carriage</dd>
+<dt>F</dt><dd>full screen</dd>
+<dt>M</dt><dd>music on or off</dd>
+<dt>N</dt><dd>train sounds on or off</dd>
+<dt>P</dt><dd>pause without this list</dd>
+<dt>Esc or click</dt><dd>resume</dd>
+</dl></div>
+<script type="module" src="/src/main.js"></script></body>
+</html>

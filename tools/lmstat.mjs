@@ -1,0 +1,6 @@
+// statistics of the baked layers, decoded straight from disk
+import fs from 'node:fs'; import zlib from 'node:zlib';
+const rd = (f) => { const b = fs.readFileSync('public/baked/' + f); return b[0] === 31 && b[1] === 139 ? zlib.gunzipSync(b) : b; };
+const m = JSON.parse(rd('meta.bin')), { W, H } = m, a = rd('lm0a.bin'), b = rd('lm0b.bin'), c = rd('lm1.bin'); const dec = (v) => (Math.pow(2, v / 255 * 12) - 1) / 64;
+for (const [n, f] of [['warm', (k, p) => ((p + (a[k] << 8) + b[k]) & 4095)], ['moon', (k, p) => (p + c[k]) & 255]]) for (let ch = 0, k = 0; ch < 4; ch++) { const h = []; let nz = 0; for (let y = 0; y < H; y++) { let p = 0; for (let x = 0; x < W; x++, k++) { p = f(k, p); if (p) nz++; if ((x * 7 + y * 13) % 97 === 0 && p) h.push(n === 'warm' ? dec(p / 16) : ch < 3 ? dec(p) : p / 255); } } h.sort((x, y) => x - y); const q = (t) => (h[Math.floor(t * (h.length - 1))] ?? 0).toFixed(4); console.log(n, 'ch' + ch, 'nonzero', (nz / W / H).toFixed(3), 'p10', q(.1), 'p50', q(.5), 'p90', q(.9), 'p99.9', q(.999)); }
+const v = rd('vol.bin'), hv = new Uint16Array(v.buffer, v.byteOffset, v.length / 2); let bad = 0, z = 0; for (const x of hv) { if ((x & 0x7c00) === 0x7c00) bad++; if (!x) z++; } console.log('vol', hv.length, 'nan/inf', bad, 'zero', z);
